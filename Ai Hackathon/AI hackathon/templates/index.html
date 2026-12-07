@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Launchpad — AI Hackathon Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" data-page-link="overview" aria-label="Launchpad home">
+          <span class="brand-mark">L</span>
+          <span>launchpad<span class="brand-period">.</span></span>
+        </a>
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-page-link="overview"><span class="nav-icon">⌂</span> Overview</button>
+          <button class="nav-link" data-page-link="hackathons"><span class="nav-icon">◈</span> Explore hackathons</button>
+          <button class="nav-link" data-page-link="ideas"><span class="nav-icon">✳</span> Project ideas</button>
+          <button class="nav-link" data-page-link="assistant"><span class="nav-icon">✦</span> Ask the assistant</button>
+          <button class="nav-link" data-page-link="resources"><span class="nav-icon">▤</span> Learning resources</button>
+          <button class="nav-link" data-page-link="deadlines"><span class="nav-icon">◷</span> My deadlines <span class="nav-count" id="deadline-count">0</span></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="side-tip">
+            <span class="tip-spark">✦</span>
+            <strong>Small steps, big ideas.</strong>
+            <p>Your next great project starts with one good question.</p>
+            <button class="text-button" data-page-link="ideas">Find your starting point <span>→</span></button>
+          </div>
+          <div class="profile-row">
+            <div class="avatar">H</div>
+            <div><strong>Hackathon explorer</strong><small>Ready to build</small></div>
+            <span class="profile-menu" aria-hidden="true">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="page-title">Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="demo-badge"><span></span> Demo workspace</span>
+            <button class="top-icon" data-page-link="assistant" aria-label="Open assistant">✦</button>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="page-section active" id="page-overview">
+            <div class="welcome-row">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-line"></span> YOUR HACKATHON HOME BASE</div>
+                <h1>Make your next idea<br><span class="accent-text">happen.</span></h1>
+                <p class="welcome-copy">Find your people, discover an opportunity, and turn a spark into something real.</p>
+              </div>
+              <div class="welcome-illustration" aria-hidden="true">
+                <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+                <div class="spark-core">✦</div><span class="orbit-dot dot-one"></span><span class="orbit-dot dot-two"></span>
+                <span class="float-label label-one">IDEA</span><span class="float-label label-two">BUILD</span>
+              </div>
+            </div>
+
+            <div class="quick-search">
+              <span class="search-symbol">⌕</span>
+              <input id="quick-search-input" type="search" placeholder="What are you interested in? Try climate, AI, education..." aria-label="Search hackathons">
+              <label class="algorithm-picker">
+                <span class="sr-only">Recommendation algorithm</span>
+                <select id="recommendation-algorithm" title="TF-IDF gives rarer topics and skills more weight">
+                  <option value="balanced">Tag match</option>
+                  <option value="tfidf">TF-IDF</option>
+                </select>
+              </label>
+              <button class="button button-dark" id="quick-search-button">Find hackathons <span>→</span></button>
+            </div>
+
+            <div class="section-heading">
+              <div><div class="eyebrow">A GOOD PLACE TO START</div><h2>Opportunities for you</h2></div>
+              <button class="link-button" data-page-link="hackathons">Explore all <span>→</span></button>
+            </div>
+            <div id="featured-events" class="event-grid"><div class="loading-state">Finding opportunities...</div></div>
+
+            <div class="overview-bottom">
+              <article class="welcome-card">
+                <div class="welcome-card-copy">
+                  <div class="eyebrow light-eyebrow">YOUR NEXT STEP</div>
+                  <h2>Got a theme?<br>Get an idea.</h2>
+                  <p>Turn a big challenge into a project your team can actually build.</p>
+                  <button class="button button-white" data-page-link="ideas">Explore project ideas <span>→</span></button>
+                </div>
+                <div class="card-art" aria-hidden="true"><div class="art-ring"></div><div class="art-bulb">✧</div><div class="art-star">✦</div></div>
+              </article>
+              <article class="resource-promo">
+                <div class="promo-icon">↗</div>
+                <div class="eyebrow">BUILD YOUR CONFIDENCE</div>
+                <h3>New to hackathons?</h3>
+                <p>Get a simple guide to choosing a challenge, building a prototype, and presenting your work.</p>
+                <button class="link-button" data-page-link="resources">Browse starter resources <span>→</span></button>
+              </article>
+            </div>
+            <p class="data-note">Hackathon listings are illustrative demo data. Always confirm dates and eligibility with the organizer.</p>
+          </section>
+
+          <section class="page-section" id="page-hackathons">
+            <div class="page-intro">
+              <div class="eyebrow"><span class="eyebrow-line"></span> FIND YOUR NEXT CHALLENGE</div>
+              <h1>Explore <span class="accent-text">hackathons.</span></h1>
+              <p>Discover a challenge that matches what you care about and what you want to learn.</p>
+            </div>
+            <div class="filter-bar">
+              <label class="filter-search"><span>⌕</span><input id="event-search" type="search" placeholder="Search by topic, name, or skill"></label>
+              <label class="select-wrap"><span class="sr-only">Category</span><select id="category-filter"><option value="all">All topics</option></select></label>
+              <label class="select-wrap"><span class="sr-only">Format</span><select id="format-filter"><option value="all">Any format</option><option>Online</option><option>Hybrid</option><option>In person</option></select></label>
+            </div>
+            <div class="results-caption"><span id="event-result-count">Loading opportunities...</span><span class="small-muted">Sorted by upcoming deadline</span></div>
+            <div id="all-events" class="event-grid event-grid-wide"></div>
+            <p class="data-note">Demo listings only — verify current event details with the official organizer before registering.</p>
+          </section>
+
+          <section class="page-section" id="page-ideas">
+            <div class="page-intro">
+              <div class="eyebrow"><span class="eyebrow-line"></span> FROM CHALLENGE TO CONCEPT</div>
+              <h1>Find your next <span class="accent-text">big idea.</span></h1>
+              <p>Start with a topic you care about. Get practical concepts, a starter stack, and a first step.</p>
+            </div>
+            <form class="idea-form" id="idea-form">
+              <label for="idea-theme">What challenge or theme are you exploring?</label>
+              <div class="form-inline">
+                <input id="idea-theme" name="theme" maxlength="100" placeholder="e.g. helping students learn together" required>
+                <button class="button button-dark" type="submit">Generate ideas <span>✦</span></button>
+              </div>
+              <div class="suggestion-row"><span>Try:</span><button type="button" class="suggestion-chip">climate action</button><button type="button" class="suggestion-chip">student wellness</button><button type="button" class="suggestion-chip">accessible cities</button></div>
+            </form>
+            <div class="idea-results-heading" id="idea-results-heading" hidden><div class="eyebrow">A FEW PLACES TO BEGIN</div><h2>Ideas to build on</h2></div>
+            <div id="idea-results" class="idea-grid"></div>
+            <div class="empty-ideas" id="empty-ideas"><div class="empty-icon">✳</div><h3>Your next idea is closer than you think.</h3><p>Enter a theme above and we’ll help you find a practical place to start.</p></div>
+          </section>
+
+          <section class="page-section" id="page-assistant">
+            <div class="page-intro">
+              <div class="eyebrow"><span class="eyebrow-line"></span> YOUR BUILDING BUDDY</div>
+              <h1>Ask away. <span class="accent-text">We’re here.</span></h1>
+              <p>Get a little guidance on planning, project scope, choosing tools, and pitching your idea.</p>
+            </div>
+            <div class="chat-panel">
+              <div class="chat-header"><div class="assistant-avatar">✦</div><div><strong>Launchpad assistant</strong><small><span class="online-dot"></span> Ready to help</small></div><span class="rules-label">QUICK GUIDANCE</span></div>
+              <div class="chat-messages" id="chat-messages" aria-live="polite">
+                <div class="message assistant-message"><div class="message-avatar">✦</div><div><p>Hey there! What are you working on? I can help you shape an idea, pick a starter tech stack, plan your time, or practice your pitch.</p><span class="message-time">Just now</span></div></div>
+              </div>
+              <form class="chat-form" id="chat-form"><input id="chat-input" maxlength="500" placeholder="Ask about your next hackathon..." aria-label="Your question" required><button class="send-button" type="submit" aria-label="Send question">↑</button></form>
+              <div class="prompt-chips"><button type="button">Help me plan my project</button><button type="button">What makes a good pitch?</button><button type="button">Which tech stack should I use?</button></div>
+            </div>
+            <p class="data-note">The assistant uses built-in guidance, not a live AI model. Verify event-specific details with organizers.</p>
+          </section>
+
+          <section class="page-section" id="page-resources">
+            <div class="page-intro">
+              <div class="eyebrow"><span class="eyebrow-line"></span> LEARN AS YOU BUILD</div>
+              <h1>Tools for your <span class="accent-text">toolkit.</span></h1>
+              <p>Helpful starting points for learning, prototyping, teamwork, and sharing your work.</p>
+            </div>
+            <div class="resource-filters" role="group" aria-label="Filter learning resources">
+              <button class="resource-filter active" data-resource-filter="All">All resources</button>
+              <button class="resource-filter" data-resource-filter="Getting started">Getting started</button>
+              <button class="resource-filter" data-resource-filter="Build">Build</button>
+              <button class="resource-filter" data-resource-filter="Present">Present</button>
+            </div>
+            <div class="resource-grid" id="resource-grid"></div>
+          </section>
+
+          <section class="page-section" id="page-deadlines">
+            <div class="page-intro">
+              <div class="eyebrow"><span class="eyebrow-line"></span> KEEP YOUR MOMENTUM</div>
+              <h1>Your dates, <span class="accent-text">in one place.</span></h1>
+              <p>Save a hackathon deadline from Explore, then keep your important milestones close.</p>
+            </div>
+            <div class="deadline-summary" id="deadline-summary"></div>
+            <div class="deadline-list" id="deadline-list"></div>
+            <div class="deadline-empty" id="deadline-empty"><div class="empty-icon">◷</div><h3>No deadlines saved yet.</h3><p>Explore hackathons and use “Save deadline” to add one to your list.</p><button class="button button-dark" data-page-link="hackathons">Explore hackathons <span>→</span></button></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog class="event-dialog" id="event-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" id="dialog-close" aria-label="Close details">×</button>
+      <div id="event-dialog-content"></div>
+    </dialog>
+  </body>
+</html>
